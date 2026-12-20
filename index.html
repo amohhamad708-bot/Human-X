@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08121d"><meta name="description" content="Human X — أطلس تفاعلي ثلاثي الأبعاد لجسم الإنسان"><title>Human X — أطلس جسم الإنسان</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Human X"><span class="brandmark">✳</span><span dir="ltr">HUMAN<span class="brand-x"> X</span><small>ANATOMY EXPLORER</small></span></a>
+  <nav aria-label="القائمة الرئيسية"><button id="exploreNav" class="nav-item active">الأطلس ثلاثي الأبعاد</button><button id="quizNav" class="nav-item">اختبر معرفتك</button><button id="aboutNav" class="nav-item">عن المشروع</button></nav>
+  <span class="edition">العربية <i></i></span>
+</header>
+<main class="workspace">
+  <aside class="systems panel">
+    <div class="section-head"><div><p class="eyebrow">ANATOMICAL SYSTEMS</p><h1>أجهزة الجسم</h1></div><span class="section-icon">◉</span></div>
+    <label class="search"><span>⌕</span><input id="search" placeholder="ابحث عن عضو أو جهاز" autocomplete="off" aria-label="ابحث عن عضو أو جهاز"></label>
+    <div id="systemList" class="system-list"></div>
+    <div class="layer-toggles"><div class="label-row"><span>شفافية الجسم</span><output id="opacityVal">25%</output></div><input id="opacity" type="range" min="0" max="100" value="25" aria-label="شفافية الجلد">
+    <label class="toggle"><span>أسماء الأعضاء</span><input type="checkbox" id="labelToggle" checked><i></i></label><label class="toggle"><span>حركة النبض والتنفس</span><input type="checkbox" id="animToggle" checked><i></i></label></div>
+  </aside>
+  <section class="viewer panel" aria-label="مجسم جسم الإنسان">
+    <div class="viewer-head"><div><p class="eyebrow">INTERACTIVE 3D ATLAS</p><h2 id="viewTitle">جسم الإنسان</h2><p id="viewSub">استكشف تشريح الجسم من كل زاوية</p></div><button class="icon-btn" id="fullScreen" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button></div>
+    <div id="stage" class="stage"><canvas id="model" aria-label="نموذج تشريحي تفاعلي ثلاثي الأبعاد"></canvas><div id="labels" class="labels"></div><div id="fallback" class="fallback" hidden>تعذر تشغيل WebGL. افتح الموقع في متصفح حديث يدعم الرسومات ثلاثية الأبعاد.</div>
+    <div class="orbit-guide" aria-hidden="true"><span></span></div><div class="axis" aria-hidden="true"><span class="yaxis">Y</span><span class="xaxis">X</span><span class="zaxis">Z</span><b>+</b></div>
+    <div class="stage-caption"><span class="live-dot"></span> <span id="modelStatus">نموذج تفاعلي</span></div>
+    </div>
+    <div class="view-controls"><div class="view-tabs" id="viewTabs"><button data-angle="front" class="active">أمامي</button><button data-angle="side">جانبي</button><button data-angle="back">خلفي</button></div><div class="tools"><button id="zoomIn" title="تكبير" aria-label="تكبير">＋</button><button id="zoomOut" title="تصغير" aria-label="تصغير">−</button><button id="rotate" title="دوران تلقائي" aria-label="دوران تلقائي">⟳</button><button id="reset" title="إعادة ضبط" aria-label="إعادة ضبط">↺</button></div></div>
+    <p class="hint">اسحب للتدوير • استخدم إصبعين للتكبير • اضغط على أحد الأعضاء لاستكشافه</p>
+  </section>
+  <aside class="details panel"><div class="section-head"><div><p class="eyebrow">EXPLORER</p><h2>دليل التشريح</h2></div><span class="section-icon">⌬</span></div>
+    <div id="organInfo" class="organ-info"></div>
+    <div class="organ-header"><h3 id="organListTitle">الأعضاء الرئيسية</h3><span id="organCount"></span></div><div id="organList" class="organ-list"></div>
+  </aside>
+</main>
+<footer><div dir="ltr">HUMAN X <span> / </span> Made for learning</div><div>من تصميم محمد عباس جلال <span>•</span> نموذج تعليمي مبسّط</div></footer>
+<dialog id="modal"><button id="closeModal" aria-label="إغلاق">×</button><div id="modalBody"></div></dialog>
+<script src="anatomy.js"></script><script src="engine.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
